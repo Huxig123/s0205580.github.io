@@ -1,32 +1,34 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const productSelect = document.getElementById('product-select');
-    const quantityInput = document.getElementById('quantity-input');
-    const calcButton = document.getElementById('calc-button');
-    const resultSpan = document.getElementById('result-price');
-    const errorDiv = document.getElementById('error-message');
+"use strict";
 
-    calcButton.addEventListener('click', function () {
-        const quantityValue = quantityInput.value.trim();
-        
-        // Регулярное выражение: проверка на целое положительное число (больше 0)
-        const regex = /^[1-9]\d*$/;
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("calculator-form");
+    const product = document.getElementById("product");
+    const quantityInput = document.getElementById("quantity");
+    const message = document.getElementById("message");
 
-        if (!regex.test(quantityValue)) {
-            errorDiv.textContent = 'Ошибка: введите корректное целое положительное число!';
-            errorDiv.style.display = 'block';
-            resultSpan.textContent = '0';
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const quantityText = quantityInput.value.trim();
+
+        if (!/^[0-9]+$/.test(quantityText)) {
+            message.textContent = "Ошибка: введите количество цифрами.";
+            message.className = "calc-error";
             return;
         }
 
-        // Если всё верно — скрываем ошибку
-        errorDiv.style.display = 'none';
+        const quantity = parseInt(quantityText, 10);
 
-        // Преобразуем значения в числа и считаем стоимость
-        const price = parseInt(productSelect.value, 10);
-        const quantity = parseInt(quantityValue, 10);
-        const totalCost = price * quantity;
+        if (quantity <= 0) {
+            message.textContent = "Ошибка: количество должно быть больше нуля.";
+            message.className = "calc-error";
+            return;
+        }
 
-        // Выводим результат
-        resultSpan.textContent = totalCost;
+        const price = parseInt(product.value, 10);
+        const total = price * quantity;
+
+        message.textContent = "Стоимость заказа: " + total + " руб.";
+        message.className = "calc-success";
     });
 });
