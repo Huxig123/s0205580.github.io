@@ -9,7 +9,6 @@ body {
 }
 
 section {
-    border: 1px solid #30363d;
     border-radius: 15px;
     background-color: #21262d;
 }
@@ -22,13 +21,6 @@ select {
 .calc-btn {
     background-color: #1f883d;
     border-color: #1f883d;
-    color: #ffffff;
-}
-
-.calc-btn:hover,
-.calc-btn:focus {
-    background-color: #1a7f37;
-    border-color: #1a7f37;
     color: #ffffff;
 }
 
